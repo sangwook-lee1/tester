@@ -1,0 +1,21 @@
+{
+  "name": "tizen-extester",
+  "version": "1.0.0",
+  "description": "Tizen VS Code Extension UI automation using ExTester",
+  "main": "index.js",
+  "scripts": {
+    "compile": "rm -rf out && tsc -p tsconfig.json",
+    "test": "npm run compile && npm run ui-test",
+    "ui-test": "extest run-tests './out/test/ui-test/*.js' -e ./test-resources/test-extensions -o ./test-resources/settings.json -s ./test-resources -m ./.mocharc.js -f",
+    "setup": "node scripts/setup-extensions.js && extest get-vscode -c 1.118.1 -s ./test-resources && extest get-chromedriver -c 1.118.1 -s ./test-resources",
+    "clean": "rm -rf out test-resources/settings"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.0.0",
+    "chai": "^6.2.2",
+    "typescript": "^5.7.3",
+    "vscode-extension-tester": "^8.23.0"
+  }
+}

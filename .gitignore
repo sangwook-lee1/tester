@@ -1,0 +1,9 @@
+node_modules/
+out/
+test-resources/settings/
+test-resources/extensions/
+test-resources/test-extensions/
+.vscode-test/
+*.vsix
+test-resources/*.zip
+test-resources/Visual Studio Code.app/
